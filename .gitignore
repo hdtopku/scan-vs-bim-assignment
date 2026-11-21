@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.DS_Store
+
+# intermediate artefacts written by make_figures.py
+_panel_*.png
+cloud_*.ply

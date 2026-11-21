@@ -1,0 +1,10 @@
+perturbation,magnitude_m,accuracy
+noise,0.000,0.9179
+noise,0.005,0.9174
+noise,0.010,0.9158
+noise,0.020,0.9116
+noise,0.050,0.8750
+shift,0.010,0.9162
+shift,0.020,0.9138
+shift,0.030,0.9109
+shift,0.050,0.9047
