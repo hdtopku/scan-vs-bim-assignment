@@ -4,7 +4,7 @@
 
 [GitHub repository](https://github.com/hdtopku/scan-vs-bim-assignment)
 
-This preliminary study builds a controlled benchmark with exact per-point ground truth and compares four assignment rules. It quantifies the problem and provides a geometric upper bound, not a production-ready method.
+This preliminary study isolates a **simplified per-point assignment subproblem** with exact ground truth. Hu & Brilakis (2024) address the broader task of detecting and segmenting a designated instance from real, coarsely aligned point clouds using IFC descriptors, PROSAC and DBSCAN; that full pipeline is neither reimplemented nor benchmarked here.
 
 **Headline result:** surface-distance arbitration reaches **91.79% accuracy**, 4.65 percentage points above the best container baseline (87.14%), with **36% fewer errors**.
 
@@ -59,4 +59,4 @@ Tested with Python 3.11 and the pinned dependencies. `make_synthetic_scan.py` re
 - IFC data: FZK-Haus sample, KIT (ArchiCAD 20 export), subject to the original distribution terms.
 - Container baseline: modelled on `IfcToLabel` from HumanTech OpenBIMxD (MIT), used as a reference implementation only.
 - The synthetic benchmark, conflict analysis, arbitration comparison, robustness tests and error analysis were developed for this repository. Code is released under the MIT licence.
-- Hu, Z., & Brilakis, I. (2024). Matching design-intent planar, curved, and linear structural instances in point clouds. *Automation in Construction*, 158, 105219.
+- Hu, Z., & Brilakis, I. (2024). [Matching design-intent planar, curved, and linear structural instances in point clouds](https://doi.org/10.1016/j.autcon.2023.105219). *Automation in Construction*, 158, 105219.
