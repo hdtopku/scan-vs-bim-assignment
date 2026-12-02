@@ -10,7 +10,7 @@ This preliminary study isolates a **simplified per-point assignment subproblem**
 
 ## Benchmark and method
 
-- **Data:** FZK-Haus IFC model; 40 instances from 7 element types. The evaluation covers 33 walls, slabs, doors and windows.
+- **Data:** FZK-Haus IFC model; 40 instances from 7 element types. The evaluation covers 33 instances: 13 walls, 4 slabs, 5 doors and 11 windows.
 - **Synthetic scan:** 287,965 points sampled uniformly by area (200 points/m²) on IFC meshes; each point retains its source instance as exact ground truth.
 - **Candidate containers:** axis-aligned boxes expanded by 0.1 m for walls, doors and windows; convex hulls for slabs.
 - **Four rules:** first-come-first-served (walls first or openings first), normalised centre distance, and distance to the element surface.
