@@ -6,7 +6,7 @@
 
 This preliminary study isolates a **simplified per-point assignment subproblem** with exact ground truth. Hu & Brilakis (2024) address the broader task of detecting and segmenting a designated instance from real, coarsely aligned point clouds using IFC descriptors, PROSAC and DBSCAN; that full pipeline is neither reimplemented nor benchmarked here.
 
-**Headline result:** surface-distance arbitration reaches **91.79% accuracy**, 4.65 percentage points above the best container baseline (87.14%), with **36% fewer errors**.
+**Headline result:** surface-distance arbitration reaches **91.79% accuracy**, 4.65 percentage points above the best container baseline (87.14%), with **36% fewer errors** (8.21% against 12.86%).
 
 ## Benchmark and method
 
@@ -34,7 +34,7 @@ Ground truth is coloured by element type. In the other panels, grey points are a
 - **Container assignment is order-dependent.** Changing only processing order moves accuracy from 87.14% to 80.47%; with walls first, door and window recall collapses to zero.
 - **Conflicts are common.** 32.4% of points are claimed by at least two elements. Centre distance does not resolve them reliably because normalisation favours long, thin elements.
 - **Surface geometry is more informative.** Every evaluated type reaches precision ≥ .831 and recall ≥ .915 under surface-distance arbitration. Residual errors are concentrated at shared surfaces and neighbouring instances.
-- **Initial robustness is promising.** Surface-distance accuracy is 91.16% under 2 cm per-axis Gaussian noise and 90.47% under a 5 cm global Z shift. These are controlled perturbations, not field validation.
+- **The advantage depends on measurement accuracy.** Accuracy falls to 91.16% under 2 cm per-axis Gaussian noise, but to **87.50% under 5 cm** — level with the best container baseline (87.14%). A 5 cm global Z shift leaves 90.47%, because translation preserves the relative distances between a point and competing surfaces. Once geometric noise approaches the element tolerances, surface distance buys little. The other three strategies have not been re-run under noise, so this comparison is currently one-sided.
 
 ## Reproduce
 
@@ -50,9 +50,9 @@ Tested with Python 3.11 and the pinned dependencies. `make_synthetic_scan.py` re
 
 ## Limitations
 
-- One building, one epoch and synthetic surfaces: no occlusion, clutter or non-rigid deformation.
+- One building, one epoch and synthetic surfaces: points are sampled from the same meshes that define the containers, so the noise-free result is closer to an upper bound than to an estimate of field performance. No occlusion, clutter or non-rigid deformation.
 - No rejection threshold: every point is assigned, so clutter would be forced onto an element.
-- Container results depend on processing order; robustness tests currently evaluate only the surface-distance rule.
+- Container results depend on processing order, so every container figure here names the order used.
 
 ## Credits and reference
 
